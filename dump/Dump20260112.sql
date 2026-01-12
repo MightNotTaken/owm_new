@@ -308,6 +308,65 @@ INSERT INTO `power_factor_data` VALUES (110381,0.80,1,'2025-12-19 17:37:58.16185
 UNLOCK TABLES;
 
 --
+-- Table structure for table `telemetry_rectangle_types`
+--
+
+DROP TABLE IF EXISTS `telemetry_rectangle_types`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `telemetry_rectangle_types` (
+  `id` varchar(36) NOT NULL,
+  `name` varchar(64) NOT NULL,
+  `color` varchar(32) NOT NULL,
+  `createdAt` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+  `updatedAt` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `IDX_ede3a72ae3d454974d7bdf0cb7` (`name`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `telemetry_rectangle_types`
+--
+
+LOCK TABLES `telemetry_rectangle_types` WRITE;
+/*!40000 ALTER TABLE `telemetry_rectangle_types` DISABLE KEYS */;
+INSERT INTO `telemetry_rectangle_types` VALUES ('5fd9ac8b-7b48-4753-b777-2830bc6e5bc8','Process time','#24eb8e','2025-12-31 19:53:36.674411','2025-12-31 19:57:11.000000'),('accabd99-77f8-4367-ab05-98536e77b995','Cooling time','#0071c7','2025-12-31 19:59:23.580581','2025-12-31 19:59:23.580581');
+/*!40000 ALTER TABLE `telemetry_rectangle_types` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `telemetry_rectangles`
+--
+
+DROP TABLE IF EXISTS `telemetry_rectangles`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `telemetry_rectangles` (
+  `id` varchar(36) NOT NULL,
+  `deviceId` int NOT NULL,
+  `start` datetime NOT NULL,
+  `end` datetime NOT NULL,
+  `className` varchar(64) DEFAULT NULL,
+  `color` varchar(32) DEFAULT NULL,
+  `label` varchar(128) DEFAULT NULL,
+  `createdAt` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+  `updatedAt` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `telemetry_rectangles`
+--
+
+LOCK TABLES `telemetry_rectangles` WRITE;
+/*!40000 ALTER TABLE `telemetry_rectangles` DISABLE KEYS */;
+INSERT INTO `telemetry_rectangles` VALUES ('b7bde8f7-219e-4604-b9c1-9c30ae1cefd8',1,'2025-12-20 16:23:22','2025-12-20 23:39:23','Process time','#24eb8e',NULL,'2025-12-31 19:58:36.557444','2025-12-31 20:07:30.000000');
+/*!40000 ALTER TABLE `telemetry_rectangles` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `voltage_neutral_data`
 --
 
@@ -451,4 +510,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2025-12-29 14:08:04
+-- Dump completed on 2026-01-12 13:14:57
