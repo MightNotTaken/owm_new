@@ -1,0 +1,105 @@
+<section class="space-y-6 p-6">
+  <header class="space-y-6">
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+      <div class="space-y-2">
+        <p class="text-3xl font-semibold text-gray-900 dark:text-white">
+          Comparative Analysis
+        </p>
+        <p class="text-sm text-gray-500 dark:text-gray-400">
+          Plot multiple sensors on the same timeline to understand how energy, power,
+          voltage and flow move together.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <span
+          *ngFor="let metric of selectedMetrics"
+          class="flex items-center gap-2 rounded-full border border-gray-200 bg-white/80 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-gray-600 dark:border-gray-700 dark:bg-white/5 dark:text-gray-200"
+        >
+          <span
+            class="h-2 w-2 rounded-full"
+            [style.backgroundColor]="getMetricColor(metric)"
+          ></span>
+          {{ metric.label }}
+        </span>
+      </div>
+    </div>
+    <div class="rounded-3xl border border-gray-200 bg-white/70 p-5 shadow-sm dark:border-gray-800 dark:bg-white/5">
+      <p class="text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500">
+        Choose metrics
+      </p>
+      <p class="text-sm text-gray-500 dark:text-gray-400">
+        Tap to toggle two or more quantities that you want to compare on the chart below.
+      </p>
+      <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <button
+          *ngFor="let metric of metricOptions"
+          type="button"
+          (click)="toggleMetric(metric)"
+          [ngClass]="{
+            'border-brand-500/60 bg-brand-50 text-brand-600 shadow-sm dark:bg-brand-500/10 dark:text-brand-400':
+              selectedMetricKeys.has(metric.label),
+            'border-transparent bg-white text-gray-700 shadow transition dark:bg-white/5 dark:text-gray-200':
+              !selectedMetricKeys.has(metric.label)
+          }"
+          class="flex flex-col gap-3 rounded-2xl border px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide transition"
+        >
+          <div class="flex items-center gap-3">
+            <input
+              type="color"
+              class="h-5 w-5 cursor-pointer rounded-full border-0 p-0"
+              (click)="$event.stopPropagation()"
+              [value]="getMetricColor(metric)"
+              (input)="setMetricColor(metric.label, $any($event.target).value)"
+            />
+            <div class="leading-tight">
+              <p class="text-sm font-semibold text-gray-900 dark:text-white">
+                {{ metric.label }}
+              </p>
+              <p class="text-[10px] uppercase tracking-wide text-gray-400 dark:text-gray-500">
+                {{ metric.unit || "Unitless" }}
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-[9px] uppercase tracking-wide text-gray-500 dark:text-gray-400">
+              {{ selectedMetricKeys.has(metric.label) ? "Selected" : "Add" }}
+            </span>
+          </div>
+          <div class="flex items-center justify-between text-[10px] uppercase tracking-wide text-gray-400 dark:text-gray-500">
+            <span class="mr-2">Scale</span>
+            <select
+              class="comparative-scale-select"
+              (click)="$event.stopPropagation()"
+              (change)="handleScaleChange(metric.label, $any($event.target).value)"
+            >
+              <option
+                *ngFor="let factor of scalingOptions"
+                [value]="factor"
+                [selected]="factor === getMetricScale(metric.label)"
+              >
+                {{ factor }}x
+              </option>
+            </select>
+          </div>
+        </button>
+      </div>
+    </div>
+    <div
+      *ngIf="isSelectionSparse"
+      class="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-2 text-[11px] font-semibold uppercase tracking-wide text-amber-700 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-100"
+    >
+      Select at least two metrics to see how they behave in parallel.
+    </div>
+  </header>
+
+  <app-telemetry-chart
+    title="Comparative analysis"
+    [fetcher]="fetchComparativeMetrics"
+    [multiSeriesExtractor]="multiSeriesExtractor"
+    [seriesColors]="seriesColorMap"
+    [reloadToken]="selectionKey"
+  [showInteractionLock]="true"
+  >
+  </app-telemetry-chart>
+</section>
+

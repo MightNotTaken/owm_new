@@ -1,0 +1,1 @@
+{"version":3,"file":"index.js","sourceRoot":"","sources":["../../../../src/v1/midlewares/index.ts"],"names":[],"mappings":";;;AAEO,IAAM,aAAa,GAAG,UAAC,IAAa,EAAE,IAAc,EAAE,IAAkB;IAC7E,OAAO,CAAC,GAAG,CAAC,oBAAa,IAAI,IAAI,EAAE,CAAC,WAAW,EAAE,cAAI,IAAI,CAAC,MAAM,cAAI,IAAI,CAAC,WAAW,CAAE,CAAC,CAAC;IACxF,IAAI,EAAE,CAAC;AACT,CAAC,CAAC;AAHW,QAAA,aAAa,iBAGxB"}

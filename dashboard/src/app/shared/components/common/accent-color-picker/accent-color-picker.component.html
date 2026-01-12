@@ -1,0 +1,20 @@
+<ng-container *ngIf="accent$ | async as selectedAccent">
+  <div class="flex items-center gap-2">
+    <button
+      *ngFor="let option of accentOptions"
+      type="button"
+      class="relative h-10 w-10 rounded-full border transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+      [ngClass]="{
+        'border-gray-200 dark:border-gray-700': selectedAccent !== option.id,
+        'border-brand-500 shadow-lg dark:border-brand-400 ring-2 ring-offset-2 ring-brand-500/60 dark:ring-brand-400/60':
+          selectedAccent === option.id
+      }"
+      [style.background]="option.preview"
+      (click)="setAccent(option.id)"
+      [attr.aria-label]="'Use ' + option.label + ' accent color'"
+    >
+      <span class="sr-only">{{ option.label }} accent</span>
+    </button>
+  </div>
+</ng-container>
+

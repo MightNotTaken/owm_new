@@ -1,0 +1,8 @@
+<app-telemetry-chart
+  title="Power Analysis"
+  unit="W"
+  [fetcher]="fetchPower"
+  [valueExtractor]="powerExtractor"
+  [multiSeriesExtractor]="powerPhaseSeries"
+></app-telemetry-chart>
+

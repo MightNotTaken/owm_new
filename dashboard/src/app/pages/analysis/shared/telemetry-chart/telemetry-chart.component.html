@@ -1,0 +1,351 @@
+<section class="space-y-6 p-6">
+  <header class="space-y-3">
+    <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        <p class="text-3xl font-semibold text-gray-900 dark:text-white">
+          {{ title }}
+        </p>
+      </div>
+    </div>
+    <nav
+      class="flex w-full flex-col gap-3 rounded-2xl border border-transparent bg-transparent px-4 py-3 text-sm transition duration-300 sm:flex-row sm:items-center sm:justify-between"
+    >
+      <div class="flex items-center gap-1 rounded-full border border-gray-200 bg-white/10 px-2 py-1 text-xs font-semibold uppercase tracking-wide transition dark:border-gray-700 dark:bg-white/5">
+        <button
+          type="button"
+          (click)="setChartMode('line')"
+          class="rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wide transition"
+          [ngStyle]="getChipStyles('line')"
+        >
+          Line
+        </button>
+        <button
+          type="button"
+          (click)="setChartMode('bar')"
+          class="rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wide transition"
+          [ngStyle]="getChipStyles('bar')"
+        >
+          Bar
+        </button>
+      </div>
+      <div class="flex items-center gap-2">
+        <label class="text-[10px] font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500">
+          Interval
+        </label>
+        <select
+          class="telemetry-chart-select rounded-2xl border border-gray-200 bg-white/60 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-gray-600 outline-none transition focus:border-gray-400 focus:ring-0 dark:border-gray-700 dark:bg-white/5 dark:text-gray-300"
+          (change)="onIntervalChange($event)"
+        >
+          <option
+            *ngFor="let interval of intervalOptions"
+            [value]="interval"
+            [selected]="interval === selectedInterval"
+          >
+            {{ interval }} min
+          </option>
+        </select>
+      </div>
+      <div *ngIf="showDateSelector" class="flex items-center gap-2">
+        <label class="text-[10px] font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500">
+          Select date
+        </label>
+        <input
+          type="date"
+          class="rounded-2xl border border-gray-200 bg-white/60 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-gray-600 outline-none transition focus:border-gray-400 focus:ring-0 dark:border-gray-700 dark:bg-white/5 dark:text-gray-300"
+          [(ngModel)]="jumpDate"
+          (change)="jumpToDate($any($event.target).value)"
+          #jumpDateInput
+          (click)="openJumpDatePicker(jumpDateInput)"
+        />
+      </div>
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          class="rounded-2xl border border-gray-200 bg-white/60 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-gray-600 transition hover:border-brand-500 hover:text-brand-500 dark:border-gray-700 dark:bg-white/5 dark:text-gray-300"
+          (click)="resetZoom()"
+        >
+          Reset zoom
+        </button>
+      </div>
+    </nav>
+    <div
+      *ngIf="seriesOrder.length"
+      class="flex flex-wrap items-center gap-2 rounded-2xl border border-gray-200 bg-white/40 px-4 py-2 text-[10px] font-semibold uppercase tracking-wide text-gray-500 transition dark:border-gray-700 dark:bg-white/5 dark:text-gray-400"
+    >
+      <span class="text-[10px] font-semibold tracking-wider text-gray-400 dark:text-gray-500">Series</span>
+      <button
+        *ngFor="let series of seriesOrder"
+        type="button"
+        (click)="toggleSeries(series)"
+        class="rounded-full border border-transparent px-3 py-1 text-[10px] font-semibold uppercase tracking-wide transition"
+        [ngClass]="{
+          'border-gray-900 bg-white text-gray-900 dark:border-white dark:bg-white/20 dark:text-white': seriesVisibility[series],
+          'border-transparent bg-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-white': !seriesVisibility[series]
+        }"
+      >
+        {{ series }}
+      </button>
+    </div>
+  </header>
+  <section class="rounded-3xl border border-gray-200 bg-white/70 px-6 py-5 shadow-sm dark:border-gray-800 dark:bg-white/5">
+    <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        <p class="text-sm font-semibold text-gray-900 dark:text-white">Class management</p>
+        <p class="text-xs text-gray-500 dark:text-gray-400">
+          Define rectangle classes once and keep the palette synchronized with the server.
+        </p>
+      </div>
+      <span class="text-[10px] font-semibold uppercase tracking-[0.3em] text-gray-400 dark:text-gray-500">
+        Types
+      </span>
+    </div>
+    <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <article
+        *ngFor="let cls of availableClasses"
+        class="relative rounded-2xl border border-gray-200 bg-white/80 p-4 shadow-sm transition hover:border-brand-500/80 dark:border-gray-700/70 dark:bg-slate-900/60 group"
+      >
+        <button
+          *ngIf="cls.id"
+          type="button"
+          class="pointer-events-auto absolute right-3 top-3 flex h-6 w-6 items-center justify-center rounded-full border border-transparent bg-white/80 text-red-500 opacity-0 transition hover:bg-red-500/10 group-hover:opacity-100 dark:bg-slate-900/60"
+          aria-label="Remove class"
+          (click)="deleteClass(cls)"
+        >
+          <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+            <path
+              fill-rule="evenodd"
+              d="M6 6a1 1 0 011-1h6a1 1 0 011 1v1h3a1 1 0 110 2h-1v8a2 2 0 01-2 2H5a2 2 0 01-2-2V9H2a1 1 0 110-2h3V6zm2 1v8h2V7H8zm4 0v8h2V7h-2zM7 4V3a1 1 0 011-1h4a1 1 0 011 1v1H7z"
+              clip-rule="evenodd"
+            />
+          </svg>
+        </button>
+        <button
+          *ngIf="cls.id"
+          type="button"
+          class="pointer-events-auto absolute right-10 top-3 flex h-6 w-6 items-center justify-center rounded-full border border-transparent bg-white/80 text-gray-500 opacity-0 transition hover:text-brand-500 group-hover:opacity-100 dark:bg-slate-900/60 dark:text-gray-300"
+          aria-label="Edit class"
+          (click)="startEditingClass(cls)"
+          [disabled]="isSavingClassForm"
+        >
+          <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M15.232 5.232L18.768 8.768M18.768 8.768L11.232 16.304L9 17.5L10.232 15.768L18.768 8.768ZM15.232 5.232L10.232 10.232"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+          <div class="flex items-center gap-3">
+          <span
+            class="h-4 w-4 rounded-full border border-gray-300 dark:border-gray-600"
+            [style.backgroundColor]="cls.color"
+          ></span>
+          <div class="flex-1">
+              <p class="text-sm font-semibold text-gray-900 dark:text-white">{{ cls.name }}</p>
+              <p class="text-[10px] uppercase tracking-wide text-gray-400 dark:text-gray-500">
+                {{ cls.color }}
+              </p>
+              <ng-container *ngIf="getRectangleCountForClass(cls) as classCount">
+                <p class="text-[10px] text-gray-500 dark:text-gray-400">
+                  {{ classCount }} rectangle{{ classCount === 1 ? '' : 's' }}
+                </p>
+              </ng-container>
+          </div>
+        </div>
+        <div class="mt-3 flex flex-wrap gap-2">
+          <span
+            *ngIf="!cls.id"
+            class="rounded-full bg-gray-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-gray-500 dark:bg-gray-800 dark:text-gray-300"
+          >
+            Auto
+          </span>
+          <button
+            *ngIf="!cls.id"
+            type="button"
+            class="rounded-2xl border border-gray-200 bg-white/70 px-3 py-1 text-[10px] font-semibold uppercase tracking-wide text-gray-600 transition hover:border-brand-500 hover:text-brand-500 dark:border-gray-700 dark:bg-white/5 dark:text-gray-200"
+            (click)="clearAutoClass(cls)"
+            [disabled]="autoDeletingClassName === cls.name"
+          >
+            <span *ngIf="autoDeletingClassName === cls.name" class="flex items-center justify-center gap-1">
+              <span class="h-3 w-3 animate-spin rounded-full border border-current border-t-transparent"></span>
+              Clearing...
+            </span>
+            <span *ngIf="autoDeletingClassName !== cls.name">
+              Remove from rectangles
+            </span>
+          </button>
+        </div>
+      </article>
+    </div>
+    <p *ngIf="!availableClasses.length" class="mt-3 text-[10px] text-gray-500 dark:text-gray-400">
+      No classes defined yet. Use the form below to add one.
+    </p>
+    <div class="mt-4 border-t border-gray-200/80 pt-4 dark:border-gray-700/80">
+      <p class="text-[10px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
+        {{ editingClassId ? 'Edit class' : 'Create class' }}
+      </p>
+      <div class="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <label class="flex items-center gap-2">
+          <span class="text-[10px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
+            Color
+          </span>
+          <input
+            type="color"
+            class="h-9 w-9 rounded-full border border-gray-200 bg-white p-0"
+            [value]="classFormColor"
+            (input)="classFormColor = $any($event.target).value"
+          />
+        </label>
+        <input
+          type="text"
+          class="flex-1 rounded-2xl border border-gray-200 bg-white/70 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-gray-600 outline-none transition focus:border-brand-500 focus:ring-0 dark:border-gray-700 dark:bg-white/5 dark:text-gray-200"
+          placeholder="Class name"
+          [value]="classFormName"
+          (input)="classFormName = $any($event.target).value"
+        />
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            class="rounded-2xl border border-brand-500 bg-brand-500/20 px-3 py-1 text-[10px] font-semibold uppercase tracking-wide text-brand-500 transition hover:bg-brand-500/40"
+            (click)="saveClassForm()"
+            [disabled]="isSavingClassForm"
+          >
+            <span *ngIf="isSavingClassForm" class="flex items-center gap-1">
+              <span class="h-3 w-3 animate-spin rounded-full border border-current border-t-transparent"></span>
+              Saving...
+            </span>
+            <span *ngIf="!isSavingClassForm">
+              {{ editingClassId ? 'Update class' : 'Save class' }}
+            </span>
+          </button>
+          <button
+            *ngIf="editingClassId"
+            type="button"
+            class="rounded-2xl border border-gray-200 bg-white/70 px-3 py-1 text-[10px] font-semibold uppercase tracking-wide text-gray-700 transition hover:border-gray-400 dark:border-gray-700 dark:bg-white/5 dark:text-gray-200"
+            (click)="cancelClassEdit()"
+            [disabled]="isSavingClassForm"
+          >
+            Cancel
+          </button>
+        </div>
+      </div>
+      <p *ngIf="classFormError" class="mt-2 text-[10px] text-red-500">
+        {{ classFormError }}
+      </p>
+    </div>
+  </section>
+  <div
+    class="rounded-3xl border border-gray-100/70 p-6 shadow-xl shadow-slate-900/5 transition dark:border-gray-900 relative overflow-hidden"
+    style="min-height: clamp(420px, 55vh, 720px);"
+    [style.background-image]="getCardGradient()"
+    #chartWrapper
+    (contextmenu)="handleChartWrapperContextMenu($event)"
+  >
+    <button
+      *ngIf="showInteractionLock"
+      type="button"
+      class="absolute right-4 top-4 z-20 rounded-full border border-gray-200 bg-white/80 p-2 text-gray-500 transition shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-400 dark:border-white/10 dark:bg-white/5"
+      (click)="toggleInteractionLock()"
+      [attr.aria-pressed]="isInteractionLocked"
+      [title]="
+        isInteractionLocked
+          ? 'Unlock the chart to re-enable zoom and pan'
+          : 'Lock the chart to stop zoom and pan'
+      "
+      [ngClass]="{
+        'text-gray-500 dark:text-gray-300': !isInteractionLocked,
+        'text-amber-500 dark:text-amber-200': isInteractionLocked
+      }"
+    >
+      <svg
+        aria-hidden="true"
+        class="h-4 w-4"
+        fill="currentColor"
+        viewBox="0 0 20 20"
+      >
+        <path
+          d="M13.586 3.757a1 1 0 0 1 1.414 0l1.243 1.243a1 1 0 0 1
+               0 1.414l-8.486 8.486a1 1 0 0 1-.513.263l-3.04.6a1 1 0 0 1-1.14-1.14l.6-3.04
+               a1 1 0 0 1 .263-.513l8.486-8.486Z"
+        />
+      </svg>
+    </button>
+    <div class="flex flex-col gap-3" style="min-height: 0;">
+      <div
+        *ngIf="selectedChartMode === 'line'"
+        class="flex-1 min-h-0 rounded-2xl p-2 bg-transparent"
+      >
+        <canvas
+          #lineChartCanvas
+          class="h-full w-full rounded-2xl bg-transparent"
+        ></canvas>
+      </div>
+      <div
+        *ngIf="selectedChartMode === 'bar'"
+        class="flex-1 min-h-0 rounded-2xl p-2 bg-transparent"
+      >
+        <canvas
+          #barChartCanvas
+          class="h-full w-full rounded-2xl bg-transparent"
+        ></canvas>
+      </div>
+    </div>
+    <div
+      *ngIf="isBusy"
+      class="absolute inset-0 flex flex-col items-center justify-center bg-black/30 dark:bg-white/10 pointer-events-none"
+    >
+      <div
+        class="h-10 w-10 rounded-full border-4 border-white/70 border-t-transparent animate-spin"
+        aria-label="Loading telemetry data"
+      ></div>
+      <span class="mt-2 text-xs font-semibold uppercase tracking-wider text-white">
+        Loading
+      </span>
+    </div>
+    <div
+      *ngIf="isEditModeActive() && activeRectangle && showEditOverlay"
+      class="pointer-events-auto absolute z-30 w-[240px] rounded-2xl border p-3 text-xs shadow-2xl backdrop-blur transition bg-white/90 text-gray-900 border-slate-200 dark:border-slate-800/20 dark:bg-slate-900/90 dark:text-white"
+      [style.left.px]="editOverlayPosition.left"
+      [style.top.px]="editOverlayPosition.top"
+      (contextmenu)="handleEditDialogContextMenu($event)"
+    >
+      <div class="flex items-center justify-between text-[10px] uppercase tracking-[0.35em] text-slate-400">
+        <span class="font-semibold">Assign</span>
+        <button class="text-[8px] text-slate-500 hover:text-white" (click)="clearActiveSelection()">Close</button>
+      </div>
+      <p class="mt-1 text-[10px] text-slate-400">Choose a class for this block</p>
+        <div class="mt-3 space-y-2">
+          <select
+            class="w-full rounded-2xl border border-slate-300 bg-white/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-gray-900 outline-none transition focus:border-brand-500 dark:border-slate-700/70 dark:bg-black/40 dark:text-white"
+            [(ngModel)]="selectedOverlayClassName"
+            (ngModelChange)="assignActiveRectangleClass($event)"
+            [disabled]="isSavingRectangleClassAssignment"
+          >
+            <option value="">None</option>
+            <option *ngFor="let cls of availableClasses" [value]="cls.name">
+              {{ cls.name }}
+            </option>
+          </select>
+          <p class="text-[10px] text-gray-600 dark:text-slate-400">Manage classes using the panel above the chart.</p>
+        </div>
+      <div class="mt-3 flex items-center justify-between gap-2">
+        <button
+          type="button"
+          class="flex-1 rounded-2xl border border-red-500 bg-red-500/70 px-3 py-1 text-[10px] font-semibold uppercase tracking-wide text-white transition hover:bg-red-600 dark:border-red-400 dark:bg-red-500/40 dark:text-red-50 dark:hover:bg-red-500/60"
+          (click)="deleteActiveRectangle()"
+        >
+          Remove rectangle
+        </button>
+        <button
+          type="button"
+          class="flex-1 rounded-2xl border border-slate-200 bg-white/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-wide text-gray-900 transition hover:border-brand-500 hover:bg-brand-50 dark:border-slate-700/80 dark:bg-slate-900/60 dark:text-white dark:hover:border-brand-400 dark:hover:bg-brand-500/20"
+          (click)="clearActiveSelection()"
+        >
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

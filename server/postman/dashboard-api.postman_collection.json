@@ -1,0 +1,1097 @@
+{
+  "info": {
+    "name": "OWM-Dying Dashboard API",
+    "description": "Collection capturing the v1 dashboard routes that filter by `start`, `end`, and optional `deviceId`.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "b4df86e7-9d26-4a0b-9b80-9ec9f0378a51"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://178.16.137.20:3010"
+    },
+    {
+      "key": "start",
+      "value": "2025-12-01T00:00:00Z"
+    },
+    {
+      "key": "end",
+      "value": "2025-12-02T00:00:00Z"
+    },
+    {
+      "key": "deviceId",
+      "value": "7"
+    },
+    {
+      "key": "interval",
+      "value": "5"
+    }
+  ],
+  "item": [
+    {
+      "name": "Readiness",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            ""
+          ]
+        }
+      }
+    },
+    {
+      "name": "Devices",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/devices",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "devices"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Devices (no range)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/devices",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "devices"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Device Data By MAC",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/devices/AA-BB-CC/data?start={{start}}&end={{end}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "devices",
+            "AA-BB-CC",
+            "data"
+          ],
+          "query": [
+            {
+              "key": "start",
+              "value": "{{start}}"
+            },
+            {
+              "key": "end",
+              "value": "{{end}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Device Entries",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/device-entries?start={{start}}&end={{end}}&deviceId={{deviceId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "device-entries"
+          ],
+          "query": [
+            {
+              "key": "start",
+              "value": "{{start}}"
+            },
+            {
+              "key": "end",
+              "value": "{{end}}"
+            },
+            {
+              "key": "deviceId",
+              "value": "{{deviceId}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Current",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/current?start={{start}}&end={{end}}&deviceId={{deviceId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "current"
+          ],
+          "query": [
+            {
+              "key": "start",
+              "value": "{{start}}"
+            },
+            {
+              "key": "end",
+              "value": "{{end}}"
+            },
+            {
+              "key": "deviceId",
+              "value": "{{deviceId}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Current Aggregated (interval=5)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/current/aggregate?start={{start}}&end={{end}}&deviceId={{deviceId}}&interval={{interval}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "current",
+            "aggregate"
+          ],
+          "query": [
+            {
+              "key": "start",
+              "value": "{{start}}"
+            },
+            {
+              "key": "end",
+              "value": "{{end}}"
+            },
+            {
+              "key": "deviceId",
+              "value": "{{deviceId}}"
+            },
+            {
+              "key": "interval",
+              "value": "{{interval}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Voltage Pair",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/voltage-pair?start={{start}}&end={{end}}&deviceId={{deviceId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "voltage-pair"
+          ],
+          "query": [
+            {
+              "key": "start",
+              "value": "{{start}}"
+            },
+            {
+              "key": "end",
+              "value": "{{end}}"
+            },
+            {
+              "key": "deviceId",
+              "value": "{{deviceId}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Voltage Pair Aggregated (interval=5)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/voltage-pair/aggregate?start={{start}}&end={{end}}&deviceId={{deviceId}}&interval={{interval}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "voltage-pair",
+            "aggregate"
+          ],
+          "query": [
+            {
+              "key": "start",
+              "value": "{{start}}"
+            },
+            {
+              "key": "end",
+              "value": "{{end}}"
+            },
+            {
+              "key": "deviceId",
+              "value": "{{deviceId}}"
+            },
+            {
+              "key": "interval",
+              "value": "{{interval}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Voltage Neutral",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/voltage-neutral?start={{start}}&end={{end}}&deviceId={{deviceId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "voltage-neutral"
+          ],
+          "query": [
+            {
+              "key": "start",
+              "value": "{{start}}"
+            },
+            {
+              "key": "end",
+              "value": "{{end}}"
+            },
+            {
+              "key": "deviceId",
+              "value": "{{deviceId}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Voltage Neutral Aggregated (interval=5)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/voltage-neutral/aggregate?start={{start}}&end={{end}}&deviceId={{deviceId}}&interval={{interval}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "voltage-neutral",
+            "aggregate"
+          ],
+          "query": [
+            {
+              "key": "start",
+              "value": "{{start}}"
+            },
+            {
+              "key": "end",
+              "value": "{{end}}"
+            },
+            {
+              "key": "deviceId",
+              "value": "{{deviceId}}"
+            },
+            {
+              "key": "interval",
+              "value": "{{interval}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Power",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/power?start={{start}}&end={{end}}&deviceId={{deviceId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "power"
+          ],
+          "query": [
+            {
+              "key": "start",
+              "value": "{{start}}"
+            },
+            {
+              "key": "end",
+              "value": "{{end}}"
+            },
+            {
+              "key": "deviceId",
+              "value": "{{deviceId}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Power Aggregated (interval=5)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/power/aggregate?start={{start}}&end={{end}}&deviceId={{deviceId}}&interval={{interval}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "power",
+            "aggregate"
+          ],
+          "query": [
+            {
+              "key": "start",
+              "value": "{{start}}"
+            },
+            {
+              "key": "end",
+              "value": "{{end}}"
+            },
+            {
+              "key": "deviceId",
+              "value": "{{deviceId}}"
+            },
+            {
+              "key": "interval",
+              "value": "{{interval}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Energy",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/energy?start={{start}}&end={{end}}&deviceId={{deviceId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "energy"
+          ],
+          "query": [
+            {
+              "key": "start",
+              "value": "{{start}}"
+            },
+            {
+              "key": "end",
+              "value": "{{end}}"
+            },
+            {
+              "key": "deviceId",
+              "value": "{{deviceId}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Energy Aggregated (interval=5)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/energy/aggregate?start={{start}}&end={{end}}&deviceId={{deviceId}}&interval={{interval}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "energy",
+            "aggregate"
+          ],
+          "query": [
+            {
+              "key": "start",
+              "value": "{{start}}"
+            },
+            {
+              "key": "end",
+              "value": "{{end}}"
+            },
+            {
+              "key": "deviceId",
+              "value": "{{deviceId}}"
+            },
+            {
+              "key": "interval",
+              "value": "{{interval}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Water",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/water?start={{start}}&end={{end}}&deviceId={{deviceId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "water"
+          ],
+          "query": [
+            {
+              "key": "start",
+              "value": "{{start}}"
+            },
+            {
+              "key": "end",
+              "value": "{{end}}"
+            },
+            {
+              "key": "deviceId",
+              "value": "{{deviceId}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Water Aggregated (interval=5)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/water/aggregate?start={{start}}&end={{end}}&deviceId={{deviceId}}&interval={{interval}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "water",
+            "aggregate"
+          ],
+          "query": [
+            {
+              "key": "start",
+              "value": "{{start}}"
+            },
+            {
+              "key": "end",
+              "value": "{{end}}"
+            },
+            {
+              "key": "deviceId",
+              "value": "{{deviceId}}"
+            },
+            {
+              "key": "interval",
+              "value": "{{interval}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Power Factor",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/power-factor?start={{start}}&end={{end}}&deviceId={{deviceId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "power-factor"
+          ],
+          "query": [
+            {
+              "key": "start",
+              "value": "{{start}}"
+            },
+            {
+              "key": "end",
+              "value": "{{end}}"
+            },
+            {
+              "key": "deviceId",
+              "value": "{{deviceId}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Power Factor Aggregated (interval=5)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/power-factor/aggregate?start={{start}}&end={{end}}&deviceId={{deviceId}}&interval={{interval}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "power-factor",
+            "aggregate"
+          ],
+          "query": [
+            {
+              "key": "start",
+              "value": "{{start}}"
+            },
+            {
+              "key": "end",
+              "value": "{{end}}"
+            },
+            {
+              "key": "deviceId",
+              "value": "{{deviceId}}"
+            },
+            {
+              "key": "interval",
+              "value": "{{interval}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Firmwares",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/firmwares?start={{start}}&end={{end}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "firmwares"
+          ],
+          "query": [
+            {
+              "key": "start",
+              "value": "{{start}}"
+            },
+            {
+              "key": "end",
+              "value": "{{end}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Firmware Types",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/firmware-types?start={{start}}&end={{end}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "firmware-types"
+          ],
+          "query": [
+            {
+              "key": "start",
+              "value": "{{start}}"
+            },
+            {
+              "key": "end",
+              "value": "{{end}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Current Difference (interval={{interval}})",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/current/difference?start={{start}}&end={{end}}&deviceId={{deviceId}}&interval={{interval}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "current",
+            "difference"
+          ],
+          "query": [
+            {
+              "key": "start",
+              "value": "{{start}}"
+            },
+            {
+              "key": "end",
+              "value": "{{end}}"
+            },
+            {
+              "key": "deviceId",
+              "value": "{{deviceId}}"
+            },
+            {
+              "key": "interval",
+              "value": "{{interval}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Voltage Pair Difference (interval={{interval}})",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/voltage-pair/difference?start={{start}}&end={{end}}&deviceId={{deviceId}}&interval={{interval}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "voltage-pair",
+            "difference"
+          ],
+          "query": [
+            {
+              "key": "start",
+              "value": "{{start}}"
+            },
+            {
+              "key": "end",
+              "value": "{{end}}"
+            },
+            {
+              "key": "deviceId",
+              "value": "{{deviceId}}"
+            },
+            {
+              "key": "interval",
+              "value": "{{interval}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Voltage Neutral Difference (interval={{interval}})",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/voltage-neutral/difference?start={{start}}&end={{end}}&deviceId={{deviceId}}&interval={{interval}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "voltage-neutral",
+            "difference"
+          ],
+          "query": [
+            {
+              "key": "start",
+              "value": "{{start}}"
+            },
+            {
+              "key": "end",
+              "value": "{{end}}"
+            },
+            {
+              "key": "deviceId",
+              "value": "{{deviceId}}"
+            },
+            {
+              "key": "interval",
+              "value": "{{interval}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Power Difference (interval={{interval}})",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/power/difference?start={{start}}&end={{end}}&deviceId={{deviceId}}&interval={{interval}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "power",
+            "difference"
+          ],
+          "query": [
+            {
+              "key": "start",
+              "value": "{{start}}"
+            },
+            {
+              "key": "end",
+              "value": "{{end}}"
+            },
+            {
+              "key": "deviceId",
+              "value": "{{deviceId}}"
+            },
+            {
+              "key": "interval",
+              "value": "{{interval}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Energy Difference (interval={{interval}})",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/energy/difference?start={{start}}&end={{end}}&deviceId={{deviceId}}&interval={{interval}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "energy",
+            "difference"
+          ],
+          "query": [
+            {
+              "key": "start",
+              "value": "{{start}}"
+            },
+            {
+              "key": "end",
+              "value": "{{end}}"
+            },
+            {
+              "key": "deviceId",
+              "value": "{{deviceId}}"
+            },
+            {
+              "key": "interval",
+              "value": "{{interval}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Water Difference (interval={{interval}})",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/water/difference?start={{start}}&end={{end}}&deviceId={{deviceId}}&interval={{interval}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "water",
+            "difference"
+          ],
+          "query": [
+            {
+              "key": "start",
+              "value": "{{start}}"
+            },
+            {
+              "key": "end",
+              "value": "{{end}}"
+            },
+            {
+              "key": "deviceId",
+              "value": "{{deviceId}}"
+            },
+            {
+              "key": "interval",
+              "value": "{{interval}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Power Factor Difference (interval={{interval}})",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/power-factor/difference?start={{start}}&end={{end}}&deviceId={{deviceId}}&interval={{interval}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "power-factor",
+            "difference"
+          ],
+          "query": [
+            {
+              "key": "start",
+              "value": "{{start}}"
+            },
+            {
+              "key": "end",
+              "value": "{{end}}"
+            },
+            {
+              "key": "deviceId",
+              "value": "{{deviceId}}"
+            },
+            {
+              "key": "interval",
+              "value": "{{interval}}"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.environment.set(\"baseUrl\", pm.environment.get(\"baseUrl\") || \"http://178.16.137.20:3010\");"
+        ]
+      }
+    }
+  ]
+}
